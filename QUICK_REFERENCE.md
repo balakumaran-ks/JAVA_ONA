@@ -1,5 +1,22 @@
 # Java Learning Repository - Quick Reference Guide
 
+## ⭐ Test Suite Quick Start
+
+```bash
+# Run all tests (161 total)
+javac -d bin $(find . -name '*Test.java')
+java -cp bin org.junit.platform.console.ConsoleLauncher --scan-classpath
+
+# Run specific module tests
+javac -d bin 01-syntax-fundamentals/test/SyntaxFundamentalsTest.java
+javac -d bin 02-object-oriented-programming/test/OOPTest.java
+javac -d bin 03-data-structures/test/DataStructuresTest.java
+javac -d bin 04-algorithms/test/AlgorithmsTest.java
+javac -d bin 05-design-patterns/test/DesignPatternsTest.java
+javac -d bin 06-advanced-concepts/test/AdvancedConceptsTest.java
+javac -d bin 07-projects/test/ProjectsTest.java
+```
+
 ## 🔥 Essential Commands
 
 ### Compiling and Running
@@ -9,23 +26,38 @@
 javac HelloWorld.java
 java HelloWorld
 
-# Package structure
-javac -d out src/com/example/*.java
-java -cp out com.example.Main
+# Multiple files in directory
+javac *.java
+java ClassName
+
+# With output directory
+javac -d out *.java
+java -cp out ClassName
 
 # Run with classpath
-java -cp .:lib/jar-file.jar PackageName.ClassName
+java -cp .:lib/jar-file.jar ClassName
 ```
 
 ### Common Errors and Solutions
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `NoClassDefFoundError` | Class not found in classpath | Check classpath and package structure |
+| `NoClassDefFoundError` | Class not found in classpath | Check classpath and class name |
 | `ClassCastException` | Invalid cast | Check actual object type before casting |
 | `NullPointerException` | Accessing null reference | Add null checks, use Optional |
 | `ConcurrentModificationException` | Modifying collection during iteration | Use iterator.remove() or stream().filter() |
 | `StackOverflowError` | Infinite recursion | Check base case and recursion depth |
+| `ArrayIndexOutOfBoundsException` | Array index >= length | Validate indices before access |
+| `OutOfMemoryError` | Heap memory exhausted | Increase heap with -Xmx, check for leaks |
+
+### Test Execution Errors
+
+| Error | Solution |
+|-------|----------|
+| Test fails | Run individual test method to debug |
+| JUnit not found | Ensure JUnit JAR in classpath |
+| No tests found | Check @Test annotations on methods |
+| Assertion failures | Read assertion message, check expected vs actual |
 
 ## 📊 Complexity Cheat Sheet
 

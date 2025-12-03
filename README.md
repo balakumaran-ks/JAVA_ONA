@@ -15,12 +15,14 @@ This repository transforms Java learning from isolated syntax exercises into **i
 ## 📚 Repository Structure
 
 ```
-java-learning-repository/
+./ (JAVA_ONA)
 ├── 01-syntax-fundamentals/          # Language basics
 │   ├── variables-and-datatypes/     # Stack vs heap, memory allocation
 │   ├── operators-and-expressions/   # Precedence, performance considerations
 │   ├── control-flow/                # If/else, loops, complexity analysis
-│   └── methods-and-functions/       # Pass-by-value, overloading, varargs
+│   ├── methods-and-functions/       # Pass-by-value, overloading, varargs
+│   └── test/
+│       └── SyntaxFundamentalsTest.java  # 18 tests
 │
 ├── 02-object-oriented-programming/  # OOP pillars
 │   ├── classes-and-objects/         # Object creation, lifecycle
@@ -28,7 +30,9 @@ java-learning-repository/
 │   ├── polymorphism/                # Runtime vs compile-time polymorphism
 │   ├── abstraction/                 # Abstract classes and interfaces
 │   ├── encapsulation/               # Access modifiers, validation
-│   └── exception-handling/          # Try-catch-finally, custom exceptions
+│   ├── exception-handling/          # Try-catch-finally, custom exceptions
+│   └── test/
+│       └── OOPTest.java                 # 16 tests
 │
 ├── 03-data-structures/              # Collections with complexity analysis
 │   ├── arrays-and-lists/            # ArrayList, dynamic arrays
@@ -37,35 +41,77 @@ java-learning-repository/
 │   ├── trees/                       # BST, O(log n) operations
 │   ├── heaps/                       # Priority queues, heap sort
 │   ├── hash-tables/                 # HashMap, collision handling
-│   └── graphs/                      # Adjacency lists, BFS/DFS
+│   ├── graphs/                      # Adjacency lists, BFS/DFS
+│   └── test/
+│       └── DataStructuresTest.java      # 26 tests
 │
 ├── 04-algorithms/                   # Algorithmic patterns and optimization
 │   ├── sorting/                     # QuickSort, MergeSort, complexity comparison
 │   ├── searching/                   # Linear, Binary search
 │   ├── dynamic-programming/         # Memoization, optimization
 │   ├── graph-algorithms/            # BFS, DFS, shortest path
-│   └── greedy-algorithms/           # Optimal substructure problems
+│   ├── greedy-algorithms/           # Optimal substructure problems
+│   └── test/
+│       └── AlgorithmsTest.java          # 25 tests
 │
 ├── 05-design-patterns/              # Enterprise design patterns
 │   ├── creational/                  # Singleton, Factory, Builder
 │   ├── structural/                  # Adapter, Decorator, Facade
-│   └── behavioral/                  # Observer, Strategy, Command
+│   ├── behavioral/                  # Observer, Strategy, Command
+│   └── test/
+│       └── DesignPatternsTest.java      # 20 tests
 │
 ├── 06-advanced-concepts/            # Enterprise features
 │   ├── generics/                    # Type safety, wildcards
 │   ├── collections-framework/       # Internal implementations
-│   ├── concurrency/                 # Threads, synchronization
-│   └── performance-optimization/    # JVM tuning, benchmarking
+│   ├── concurrency/                 # Threads, synchronization, concurrent collections
+│   ├── performance-optimization/    # JVM tuning, benchmarking
+│   └── test/
+│       └── AdvancedConceptsTest.java    # 26 tests
 │
-└── 07-projects/                     # Real-world applications
-    ├── beginner/
-    │   ├── calculator-app/          # Syntax, operators, methods
-    │   └── student-management-system/  # OOP, ArrayList, CRUD
-    ├── intermediate/
-    │   ├── task-scheduler/          # PriorityQueue, Comparators
-    │   └── social-network-analyzer/ # Graph, BFS/DFS, algorithms
-    └── advanced/
-        └── ecommerce-order-system/  # 5+ patterns, concurrency, design
+├── 07-projects/                     # Real-world applications
+│   ├── beginner/
+│   │   ├── calculator-app/          # Syntax, operators, methods
+│   │   └── student-management-system/  # OOP, ArrayList, CRUD
+│   ├── intermediate/
+│   │   ├── task-scheduler/          # PriorityQueue, Comparators
+│   │   └── social-network-analyzer/ # Graph, BFS/DFS, algorithms
+│   ├── advanced/
+│   │   └── ecommerce-order-system/  # 5+ patterns, concurrency, design
+│   └── test/
+│       └── ProjectsTest.java            # 30 tests
+│
+├── LICENSE                          # MIT License
+├── README.md                        # This file
+├── LEARNING_ROADMAP.md              # 9-10 week learning path
+├── QUICK_REFERENCE.md               # Complexity cheat sheet
+└── INDEX.md                         # Detailed module index
+```
+
+## ⭐ Test Suite
+
+This repository includes **161 comprehensive JUnit 5 tests** covering all modules:
+
+| Module | Tests | Coverage |
+|--------|-------|----------|
+| 01-Syntax Fundamentals | 18 | Variables, operators, control flow, methods |
+| 02-OOP | 16 | Classes, inheritance, polymorphism, exceptions |
+| 03-Data Structures | 26 | Arrays, lists, stacks, queues, maps, sets, trees |
+| 04-Algorithms | 25 | Sorting, searching, DP, graphs, greedy |
+| 05-Design Patterns | 20 | Singleton, Factory, Builder, Observer, Strategy |
+| 06-Advanced Concepts | 26 | Generics, collections, concurrency, performance |
+| 07-Projects | 30 | Calculator, student system, tasks, social network, ecommerce |
+| **TOTAL** | **161** | **All core concepts** |
+
+**Run all tests with Maven:**
+```bash
+# Install JUnit 5 (if not already installed)
+mvn clean test
+
+# Or compile and run manually
+javac -d bin $(find . -name '*Test.java')
+java -cp bin:lib/junit-jupiter-api-5.9.0.jar:lib/junit-jupiter-engine-5.9.0.jar:lib/junit-platform-console-standalone-1.9.0.jar \
+  org.junit.platform.console.ConsoleLauncher --scan-classpath
 ```
 
 ## 🚀 Quick Start
@@ -81,15 +127,47 @@ Each module contains standalone demo classes:
 ```bash
 # Compile and run syntax examples
 javac 01-syntax-fundamentals/variables-and-datatypes/VariablesDemo.java
-java com.javalearning.fundamentals.VariablesDemo
+java VariablesDemo
 
 # Run OOP examples
 javac 02-object-oriented-programming/classes-and-objects/ClassesAndObjectsDemo.java
-java com.javalearning.oop.ClassesAndObjectsDemo
+java ClassesAndObjectsDemo
+
+# Run data structures
+javac 03-data-structures/arrays-and-lists/ArraysAndListsDemo.java
+java ArraysAndListsDemo
+
+# Run algorithms
+javac 04-algorithms/sorting/SortingAlgorithms.java
+java SortingAlgorithms
+
+# Run design patterns
+javac 05-design-patterns/creational/CreationalPatterns.java
+java CreationalPatterns
+
+# Run concurrency demos
+javac 06-advanced-concepts/concurrency/ConcurrencyDemo.java
+java ConcurrencyDemo
 
 # Run projects
 javac 07-projects/beginner/calculator-app/CalculatorApp.java
-java com.javalearning.projects.beginner.CalculatorApp
+java CalculatorApp
+```
+
+### Running Tests
+
+```bash
+# Compile a specific test file
+javac -d bin 01-syntax-fundamentals/test/SyntaxFundamentalsTest.java
+
+# Run a specific test
+java -cp bin org.junit.platform.console.ConsoleLauncher --scan-classpath
+
+# Compile all tests
+javac -d bin $(find . -name '*Test.java')
+
+# Run all tests
+java -cp bin org.junit.platform.console.ConsoleLauncher --scan-classpath
 ```
 
 ## 📖 Learning Path

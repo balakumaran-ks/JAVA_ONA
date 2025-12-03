@@ -1,5 +1,15 @@
 # Java Learning Roadmap: Self-Study Guide
 
+## 🗺️ Overview
+
+This guide maps a **9-10 week** learning progression through all 7 modules. Each phase includes:
+- 📖 Theoretical concepts and demos
+- 🧪 Test cases validating your understanding
+- 💻 Hands-on exercises
+- ✅ Checkpoints before moving forward
+
+**Complete Test Suite:** Run `01-syntax-fundamentals/test/SyntaxFundamentalsTest.java` (18 tests) after each module to validate your learning.
+
 ## 🗺️ Phase-by-Phase Learning Plan
 
 ### **Phase 1: Syntax Fundamentals (5-7 days)**
@@ -7,6 +17,8 @@ Master the language basics and understand JVM execution model.
 
 **Week 1, Days 1-2: Variables and Data Types**
 - Read: `01-syntax-fundamentals/variables-and-datatypes/VariablesDemo.java`
+- Run Tests: `01-syntax-fundamentals/test/SyntaxFundamentalsTest.java`
+  - Key tests: `testVariableDeclaration()`, `testArrayOperations()`
 - Key Concepts:
   - ✅ Stack vs heap memory
   - ✅ Primitive vs reference types
@@ -17,6 +29,7 @@ Master the language basics and understand JVM execution model.
 
 **Days 3-4: Operators and Expressions**
 - Read: `01-syntax-fundamentals/operators-and-expressions/OperatorsDemo.java`
+- Run Tests: `SyntaxFundamentalsTest.testArithmeticOperators()`, `testLogicalOperators()`
 - Key Concepts:
   - ✅ Operator precedence (crucial for correct code)
   - ✅ Short-circuit evaluation (&&, ||)
@@ -27,6 +40,7 @@ Master the language basics and understand JVM execution model.
 
 **Days 5-6: Control Flow**
 - Read: `01-syntax-fundamentals/control-flow/ControlFlowDemo.java`
+- Run Tests: `SyntaxFundamentalsTest.testIfElseControl()`, `testSwitchStatement()`
 - Key Concepts:
   - ✅ If/else vs switch performance
   - ✅ For loops and iteration
@@ -37,67 +51,15 @@ Master the language basics and understand JVM execution model.
 
 **Day 7: Methods and Functions**
 - Read: `01-syntax-fundamentals/methods-and-functions/MethodsDemo.java`
+- Run Tests: `SyntaxFundamentalsTest.testMethodCalling()`, `testMethodOverloading()`
 - KEY CONCEPT: **Pass-by-value** (most misunderstood topic)
 - Practice: Modify method that attempts to change primitive in caller
 - Checkpoint: Explain why `modifyInt(x)` can't change `x` but `modifyObject(obj)` can change `obj`'s fields
 
-**Phase 1 Project:**
-Build a simple calculator: `07-projects/beginner/calculator-app/CalculatorApp.java`
-- Time: 1-2 hours
-- Tests your: operators, methods, exception handling, user input
-
----
-
-### **Phase 2: Object-Oriented Programming (7-10 days)**
-Build mental models of OOP design and understand OOP principles deeply.
-
-**Days 1-2: Classes and Objects**
-- Read: `02-object-oriented-programming/classes-and-objects/ClassesAndObjectsDemo.java`
-- Key Concepts:
-  - ✅ Object creation with `new`
-  - ✅ Constructors and initialization
-  - ✅ Instance variables vs static variables
-  - ✅ Object lifetime and garbage collection
-- Exercise: Create a Person class, instantiate it multiple times
-- Checkpoint: Can you trace object creation in heap memory?
-
-**Days 3-4: Inheritance**
-- Read: `02-object-oriented-programming/inheritance/InheritanceDemo.java`
-- Key Concepts:
-  - ✅ Extends keyword and super()
-  - ✅ Method lookup chain
-  - ✅ Single inheritance in Java
-  - ✅ IS-A relationships
-- Exercise: Create class hierarchy (Animal → Dog, Cat, etc.)
-- Checkpoint: Trace method lookup when calling overridden method
-
-**Days 5-6: Polymorphism**
-- Read: `02-object-oriented-programming/polymorphism/PolymorphismDemo.java`
-- Key Concepts:
-  - ✅ Compile-time polymorphism (overloading)
-  - ✅ Runtime polymorphism (overriding + upcasting)
-  - ✅ Virtual method invocation
-  - ✅ Why Java uses runtime polymorphism
-- Exercise: Create scenario where upcasting enables flexible code
-- Checkpoint: Explain difference between `Animal dog = new Dog()` and `Dog dog = new Dog()`
-
-**Day 7: Abstraction and Interfaces**
-- Read: `02-object-oriented-programming/abstraction/AbstractionDemo.java`
-- Key Concepts:
-  - ✅ Abstract classes (partial implementation)
-  - ✅ Interfaces (contracts)
-  - ✅ Multiple interface implementation
-  - ✅ Default methods (Java 8+)
-- Exercise: Create interface with multiple implementing classes
-- Checkpoint: Explain when to use abstract class vs interface
-
-**Days 8-9: Encapsulation**
-- Read: `02-object-oriented-programming/encapsulation/EncapsulationDemo.java`
-- Key Concepts:
-  - ✅ Access modifiers (private, protected, public)
-  - ✅ Getters and setters
-  - ✅ Invariant preservation
-  - ✅ Information hiding
+**Phase 1 Completion:**
+- ✅ Pass all 18 `SyntaxFundamentalsTest` tests
+- ✅ Build calculator app: `07-projects/beginner/calculator-app/CalculatorApp.java`
+- Time: 1-2 hours additional project work
 - Exercise: Implement BankAccount with validation
 - Checkpoint: Design class where setter validates before updating state
 
